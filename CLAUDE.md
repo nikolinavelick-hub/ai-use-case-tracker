@@ -48,6 +48,8 @@ ai-use-case-tracker/
 
 Three tables, from the academy spec. Table and column names are fixed (see Rules).
 
+The sign-up form must send user metadata with exactly these keys: `full_name` and `department` (the department NAME, e.g. `'Sales'`). The `handle_new_user` trigger reads them.
+
 ### departments
 
 | Column | Type | Notes |
@@ -80,6 +82,11 @@ Three tables, from the academy spec. Table and column names are fixed (see Rules
 | `manager_comment` | text | Optional, written by the manager |
 | `created_at` | timestamptz | Default `now()` |
 | `updated_at` | timestamptz | Updated on every change |
+
+## Migrations
+
+- `001_initial_schema.sql` has been run on the Supabase project.
+- Never edit a migration that has already been run; make a new numbered file instead.
 
 ## Business rules
 
