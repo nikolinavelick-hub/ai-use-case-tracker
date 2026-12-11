@@ -30,11 +30,20 @@ ai-use-case-tracker/
 │   ├── _redirects           # Netlify SPA rule: /* /index.html 200
 │   └── favicon.svg
 ├── src/
+│   ├── components/
+│   │   ├── GuestRoute.jsx     # /login, /signup: logged-in users go to /my-use-cases
+│   │   ├── ProtectedRoute.jsx # Logged-out users go to /login
+│   │   ├── ManagerRoute.jsx   # Non-managers go to /my-use-cases
+│   │   ├── Layout.jsx         # Top bar (links, name, role, Log out) for logged-in pages
+│   │   └── Footer.jsx         # GitHub link, shown on every page
+│   ├── context/
+│   │   └── AuthContext.jsx    # useAuth(): user, profile, isManager, loading, signOut
 │   ├── lib/
 │   │   └── supabaseClient.js  # The single shared Supabase client
-│   ├── App.jsx
-│   ├── main.jsx             # React entry point
-│   └── index.css            # Tailwind import
+│   ├── pages/                 # One file per route (LoginPage, SignupPage, ...)
+│   ├── App.jsx                # All routes
+│   ├── main.jsx               # React entry point (BrowserRouter + AuthProvider)
+│   └── index.css              # Tailwind import + small shared classes (.input, .btn-primary, .error-box)
 ├── supabase/
 │   └── migrations/          # Numbered SQL files: schema, triggers, RLS
 ├── .env                     # Local secrets (NOT committed)
@@ -110,7 +119,10 @@ The sign-up form must send user metadata with exactly these keys: `full_name` an
 | `/review` | Managers only | Review all use cases |
 | `/dashboard` | Managers only | Dashboard |
 
+- `/` redirects to `/my-use-cases` when logged in, otherwise to `/login`.
 - Pages behind login redirect to `/login` when the user is not logged in.
+- Logged-in users who open `/login` or `/signup` go to `/my-use-cases`; non-managers who open `/review` or `/dashboard` go to `/my-use-cases`.
+- The sign-up department dropdown uses a fixed list (Sales, Marketing, Finance, HR, IT) because logged-out users cannot read `departments`. Keep it in sync with the table.
 - A footer on every page links to https://github.com/nikolinavelick-hub/ai-use-case-tracker
 
 ## Commands (run locally)
