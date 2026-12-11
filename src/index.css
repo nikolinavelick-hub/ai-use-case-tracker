@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+/* A few small reusable styles, built from Tailwind classes,
+   so forms look the same on every page. */
+@layer components {
+  .input {
+    @apply mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-800 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none;
+  }
+
+  .btn-primary {
+    @apply rounded-md bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .error-box {
+    @apply rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700;
+  }
+}
