@@ -6,6 +6,10 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import DashboardCard from '../components/DashboardCard'
+import StatusBadge from '../components/StatusBadge'
+
+// The four statuses, in the order we show them (from CLAUDE.md).
+const STATUSES = ['Idea', 'Testing', 'In use', 'Rejected']
 
 // The columns every card needs. Add a column here only if a new card needs it.
 const DASHBOARD_COLUMNS =
@@ -20,6 +24,21 @@ function totalHoursSaved(useCases) {
     }
   }
   return Math.round(total * 10) / 10 // at most 1 decimal
+}
+
+// Number of use cases per status. Every status starts at 0,
+// so all four are always shown, even when there are none.
+function countPerStatus(useCases) {
+  const counts = {}
+  for (const status of STATUSES) {
+    counts[status] = 0
+  }
+  for (const uc of useCases) {
+    if (counts[uc.status] !== undefined) {
+      counts[uc.status] += 1
+    }
+  }
+  return counts
 }
 
 export default function DashboardPage() {
@@ -53,6 +72,8 @@ export default function DashboardPage() {
     return <p className="error-box">Could not load the dashboard: {loadError}</p>
   }
 
+  const statusCounts = countPerStatus(useCases)
+
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-slate-800">Dashboard</h1>
@@ -63,6 +84,22 @@ export default function DashboardPage() {
           value={totalHoursSaved(useCases)}
           hint="Only use cases with status In use are counted."
         />
+
+        <DashboardCard
+          label="Use cases per status"
+          hint={`${useCases.length} ${useCases.length === 1 ? 'use case' : 'use cases'} in total, all statuses.`}
+        >
+          <div className="grid grid-cols-2 gap-3">
+            {STATUSES.map((status) => (
+              <div key={status}>
+                <StatusBadge status={status} />
+                <p className="mt-1 text-2xl font-bold text-slate-800">
+                  {statusCounts[status]}
+                </p>
+              </div>
+            ))}
+          </div>
+        </DashboardCard>
       </div>
     </div>
   )
