@@ -11,6 +11,9 @@ import StatusBadge from '../components/StatusBadge'
 // The four statuses, in the order we show them (from CLAUDE.md).
 const STATUSES = ['Idea', 'Testing', 'In use', 'Rejected']
 
+// The five departments (from CLAUDE.md). Keep in sync with the departments table.
+const DEPARTMENTS = ['Sales', 'Marketing', 'Finance', 'HR', 'IT']
+
 // The columns every card needs. Add a column here only if a new card needs it.
 const DASHBOARD_COLUMNS =
   'id, ai_tool, status, hours_saved_per_week, department:departments(name)'
@@ -39,6 +42,32 @@ function countPerStatus(useCases) {
     }
   }
   return counts
+}
+
+// Hours saved per week for each department: one total for 'In use' only,
+// and one for all use cases. Every department starts at 0, so all five show.
+// Returns rows sorted by 'In use' hours, highest first.
+function hoursPerDepartment(useCases) {
+  const rows = DEPARTMENTS.map((name) => ({ name, inUse: 0, all: 0 }))
+
+  for (const uc of useCases) {
+    const row = rows.find((r) => r.name === uc.department?.name)
+    if (!row) continue // unknown or missing department
+
+    const hours = Number(uc.hours_saved_per_week)
+    row.all += hours
+    if (uc.status === 'In use') {
+      row.inUse += hours
+    }
+  }
+
+  for (const row of rows) {
+    row.inUse = Math.round(row.inUse * 10) / 10 // at most 1 decimal
+    row.all = Math.round(row.all * 10) / 10
+  }
+
+  // Highest 'In use' first. Ties keep the order of DEPARTMENTS.
+  return rows.sort((a, b) => b.inUse - a.inUse)
 }
 
 export default function DashboardPage() {
@@ -73,6 +102,7 @@ export default function DashboardPage() {
   }
 
   const statusCounts = countPerStatus(useCases)
+  const departmentRows = hoursPerDepartment(useCases)
 
   return (
     <div className="space-y-6">
@@ -99,6 +129,30 @@ export default function DashboardPage() {
               </div>
             ))}
           </div>
+        </DashboardCard>
+
+        <DashboardCard
+          label="Hours saved per week by department"
+          hint="In use counts only use cases with status In use. All use cases counts every status, including ideas and rejected ones."
+        >
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 text-left text-slate-500">
+                <th className="py-1 font-medium">Department</th>
+                <th className="py-1 text-right font-medium">In use</th>
+                <th className="py-1 text-right font-medium">All use cases</th>
+              </tr>
+            </thead>
+            <tbody>
+              {departmentRows.map((row) => (
+                <tr key={row.name} className="border-b border-slate-100 last:border-0">
+                  <td className="py-1 text-slate-800">{row.name}</td>
+                  <td className="py-1 text-right font-semibold text-slate-800">{row.inUse}</td>
+                  <td className="py-1 text-right text-slate-600">{row.all}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </DashboardCard>
       </div>
     </div>
