@@ -26,6 +26,7 @@ Employees log how they use AI at work: a title, the problem it solves, the AI to
 ```
 ai-use-case-tracker/
 ├── .claude/skills/          # Project-specific Claude Code skills
+│   └── new-dashboard-card/  # Recipe for adding a card to /dashboard
 ├── public/
 │   ├── _redirects           # Netlify SPA rule: /* /index.html 200
 │   └── favicon.svg
