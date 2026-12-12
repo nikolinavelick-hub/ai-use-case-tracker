@@ -37,7 +37,8 @@ ai-use-case-tracker/
 │   │   ├── Layout.jsx         # Top bar (links, name, role, Log out) for logged-in pages
 │   │   ├── Footer.jsx         # GitHub link, shown on every page
 │   │   ├── UseCaseForm.jsx    # Create/edit form for a use case (only the 5 author fields)
-│   │   └── StatusBadge.jsx    # Coloured badge for Idea / Testing / In use / Rejected
+│   │   ├── StatusBadge.jsx    # Coloured badge for Idea / Testing / In use / Rejected
+│   │   └── ReviewCard.jsx     # One use case on /review: details + status/comment editor + Save
 │   ├── context/
 │   │   └── AuthContext.jsx    # useAuth(): user, profile, isManager, loading, signOut
 │   ├── lib/
