@@ -14,6 +14,9 @@ const STATUSES = ['Idea', 'Testing', 'In use', 'Rejected']
 // The five departments (from CLAUDE.md). Keep in sync with the departments table.
 const DEPARTMENTS = ['Sales', 'Marketing', 'Finance', 'HR', 'IT']
 
+// The five AI tools (from CLAUDE.md), the same list as the use case form.
+const AI_TOOLS = ['ChatGPT', 'Claude', 'Copilot', 'Gemini', 'Other']
+
 // The columns every card needs. Add a column here only if a new card needs it.
 const DASHBOARD_COLUMNS =
   'id, ai_tool, status, hours_saved_per_week, department:departments(name)'
@@ -70,6 +73,30 @@ function hoursPerDepartment(useCases) {
   return rows.sort((a, b) => b.inUse - a.inUse)
 }
 
+// For each AI tool: how many use cases use it (all statuses), and the
+// hours saved per week by its 'In use' use cases only.
+// Every tool starts at 0, so all five show. Most used first.
+function aiToolStats(useCases) {
+  const rows = AI_TOOLS.map((name) => ({ name, count: 0, inUseHours: 0 }))
+
+  for (const uc of useCases) {
+    const row = rows.find((r) => r.name === uc.ai_tool)
+    if (!row) continue // unknown tool
+
+    row.count += 1
+    if (uc.status === 'In use') {
+      row.inUseHours += Number(uc.hours_saved_per_week)
+    }
+  }
+
+  for (const row of rows) {
+    row.inUseHours = Math.round(row.inUseHours * 10) / 10 // at most 1 decimal
+  }
+
+  // Most use cases first. Ties keep the order of AI_TOOLS.
+  return rows.sort((a, b) => b.count - a.count)
+}
+
 export default function DashboardPage() {
   const [useCases, setUseCases] = useState([])
   const [loading, setLoading] = useState(true)
@@ -103,6 +130,7 @@ export default function DashboardPage() {
 
   const statusCounts = countPerStatus(useCases)
   const departmentRows = hoursPerDepartment(useCases)
+  const toolRows = aiToolStats(useCases)
 
   return (
     <div className="space-y-6">
@@ -149,6 +177,30 @@ export default function DashboardPage() {
                   <td className="py-1 text-slate-800">{row.name}</td>
                   <td className="py-1 text-right font-semibold text-slate-800">{row.inUse}</td>
                   <td className="py-1 text-right text-slate-600">{row.all}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </DashboardCard>
+
+        <DashboardCard
+          label="Most used AI tools"
+          hint="Use cases counts every status. Hours saved counts only use cases with status In use."
+        >
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 text-left text-slate-500">
+                <th className="py-1 font-medium">AI tool</th>
+                <th className="py-1 text-right font-medium">Use cases</th>
+                <th className="py-1 text-right font-medium">Hours saved</th>
+              </tr>
+            </thead>
+            <tbody>
+              {toolRows.map((row) => (
+                <tr key={row.name} className="border-b border-slate-100 last:border-0">
+                  <td className="py-1 text-slate-800">{row.name}</td>
+                  <td className="py-1 text-right font-semibold text-slate-800">{row.count}</td>
+                  <td className="py-1 text-right text-slate-600">{row.inUseHours}</td>
                 </tr>
               ))}
             </tbody>
