@@ -42,7 +42,7 @@ Follow these steps every time. Keep the code plain and readable (the owner is a 
 - Use the same Tailwind look as the other cards, e.g. `rounded-lg border border-slate-200 bg-white p-4 shadow-sm`, label in `text-sm text-slate-500`, number in `text-3xl font-bold text-slate-800`.
 - Every card has: a clear **label**, the **number** (or table), and a **small explanation** under it (e.g. "Only use cases with status In use").
 - Sensible **empty state**: show `0` for numbers, and a line like "No use cases yet" instead of an empty table.
-- Round hours to at most 1 decimal.
+- Round hours to at most 2 decimals with `Math.round(x * 100) / 100` and show the plain number (no `toFixed`), so 8.75 stays 8.75 and 19.5 shows without a trailing zero.
 
 ## 5. Verify
 

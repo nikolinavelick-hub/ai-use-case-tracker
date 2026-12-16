@@ -100,6 +100,7 @@ The sign-up form must send user metadata with exactly these keys: `full_name` an
 ## Migrations
 
 - `001_initial_schema.sql` has been run on the Supabase project.
+- `002_sample_data.sql` inserts 15 sample use cases (5 departments, all statuses and AI tools) for `test1@example.com`, `test2@example.com` and `manager@example.com`, looked up by email. Those users must exist first; if one is missing the whole insert fails. Run it once (running it again duplicates the rows).
 - Never edit a migration that has already been run; make a new numbered file instead.
 
 ## Business rules
@@ -156,7 +157,8 @@ Set them in `.env` locally, and in the Netlify site settings for production.
 
 ## Submission requirements
 
-- The login page shows the email and password of a demo manager account.
+- The login page shows the email and password of a demo manager account (done: a "Demo manager account" box on `/login` with `manager@example.com` / `Manager123!`).
+- `README.md` describes the app, the live link (https://ai-use-case-tracker-nikolina.netlify.app), the demo login, security and local setup. Keep it in sync.
 - At least 10 sample use cases across at least 3 departments.
 - Supabase email confirmation is **off**; the Site URL is the Netlify URL.
 - Planned branches: `feature/auth`, `feature/use-case-form`, `feature/manager-review`, `feature/dashboard`.

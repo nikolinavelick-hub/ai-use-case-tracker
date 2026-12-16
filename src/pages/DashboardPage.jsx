@@ -29,7 +29,7 @@ function totalHoursSaved(useCases) {
       total += Number(uc.hours_saved_per_week) // numeric can arrive as text
     }
   }
-  return Math.round(total * 10) / 10 // at most 1 decimal
+  return Math.round(total * 100) / 100 // at most 2 decimals
 }
 
 // Number of use cases per status. Every status starts at 0,
@@ -65,8 +65,8 @@ function hoursPerDepartment(useCases) {
   }
 
   for (const row of rows) {
-    row.inUse = Math.round(row.inUse * 10) / 10 // at most 1 decimal
-    row.all = Math.round(row.all * 10) / 10
+    row.inUse = Math.round(row.inUse * 100) / 100 // at most 2 decimals
+    row.all = Math.round(row.all * 100) / 100
   }
 
   // Highest 'In use' first. Ties keep the order of DEPARTMENTS.
@@ -90,7 +90,7 @@ function aiToolStats(useCases) {
   }
 
   for (const row of rows) {
-    row.inUseHours = Math.round(row.inUseHours * 10) / 10 // at most 1 decimal
+    row.inUseHours = Math.round(row.inUseHours * 100) / 100 // at most 2 decimals
   }
 
   // Most use cases first. Ties keep the order of AI_TOOLS.
