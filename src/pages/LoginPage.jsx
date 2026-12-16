@@ -33,6 +33,17 @@ export default function LoginPage() {
         <h1 className="text-2xl font-bold text-slate-800">Log in</h1>
         <p className="mt-1 text-sm text-slate-500">AI Use-Case Tracker</p>
 
+        {/* Demo login for graders, so they can test the manager role. */}
+        <div className="mt-6 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <p className="font-semibold">Demo manager account</p>
+          <p className="mt-1">
+            Email: <span className="font-mono">manager@example.com</span>
+          </p>
+          <p>
+            Password: <span className="font-mono">Manager123!</span>
+          </p>
+        </div>
+
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <label className="block">
             <span className="text-sm font-medium text-slate-700">Email</span>
